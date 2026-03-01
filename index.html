@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Te gusta la banana? 🍌</title>
+    <meta property="og:title" content="¿Te gusta la banana? 🍌">
+    <meta property="og:description" content="Bananas...">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app__div app-div">
+     <model-viewer
+     src="model.glb"
+     auto-rotate
+     auto-rotate-delay="0"
+     rotation-per-second="30deg"
+     exposure="1.2"
+     style="width: 200px; height: 200px;"
+     >
+     </model-viewer>
+     <h1>¿Te gusta la banana? 🍌</h1>
+     <div class="btn__div btn-div">
+       <button>Si</button>
+       <button class="button__no">No</button>
+     </div>
+    </div>
+    <div class="secret__div secret-div">
+       <h1 class="h1__text h1-text"></h1>
+    </div>
+    <script>
+    const model = document.querySelector("model-viewer");
+
+    model.addEventListener("load", () => {
+     const material = model.model.materials[0];
+     material.pbrMetallicRoughness.setBaseColorFactor([1, 1, 0, 1]); 
+    });
+  </script>
+</body>
+</html> 
